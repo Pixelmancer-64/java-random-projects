@@ -1,0 +1,41 @@
+# Created at 2025-07-16T19:07:40.634
+java.lang.Error: Unresolved compilation problems: 
+	The import br cannot be resolved
+	The import br cannot be resolved
+	TestInstance cannot be resolved to a type
+	TestInstance cannot be resolved to a variable
+	ProdutoDao cannot be resolved to a type
+	BeforeAll cannot be resolved to a type
+	ProdutoDao cannot be resolved to a type
+	ProdutoDao cannot be resolved to a type
+	Test cannot be resolved to a type
+	Categoria cannot be resolved to a type
+	Categoria cannot be resolved to a type
+	Produto cannot be resolved to a type
+	Produto cannot be resolved to a type
+	ProdutoDao cannot be resolved to a type
+	Produto cannot be resolved to a type
+	ProdutoDao cannot be resolved to a type
+	Produto cannot be resolved to a type
+	ProdutoDao cannot be resolved to a type
+	Produto cannot be resolved to a type
+	ProdutoDao cannot be resolved to a type
+	ProdutoDao cannot be resolved to a type
+	Produto cannot be resolved to a type
+	ProdutoDao cannot be resolved to a type
+
+	at ProdutoDaoTest.<init>(ProdutoDaoTest.java:7)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.ReflectAccess.newInstance(ReflectAccess.java:128)
+	at java.base/jdk.internal.reflect.ReflectionFactory.newInstance(ReflectionFactory.java:304)
+	at java.base/java.lang.Class.newInstance(Class.java:725)
+	at org.apache.maven.surefire.junit.PojoTestSet.<init>(PojoTestSet.java:68)
+	at org.apache.maven.surefire.junit.JUnit3Provider.createTestSet(JUnit3Provider.java:127)
+	at org.apache.maven.surefire.junit.JUnit3Provider.invoke(JUnit3Provider.java:112)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+
+

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Produto Manager</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8f9fa;
+      padding: 2rem;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    th, td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+    th {
+      background: #537BD7;
+      color: white;
+    }
+    form {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    label {
+      display: block;
+      margin: 0.5rem 0 0.25rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #537BD7;
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3f63b2;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Produto Manager</h1>
+<div class="container">
+  <div>
+    <h2>Lista de Produtos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Preço</th>
+          <th>Estoque</th>
+          <th>Categoria</th>
+          <th>Fornecedor</th>
+        </tr>
+      </thead>
+      <tbody id="produtoTableBody">
+        <!-- Data goes here -->
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <h2>Novo Produto</h2>
+    <form id="produtoForm">
+      <label>Nome</label>
+      <input type="text" name="nome" required />
+
+      <label>Descrição</label>
+      <textarea name="descricao" rows="2"></textarea>
+
+      <label>Custo</label>
+      <input type="number" step="0.01" name="custo" required />
+
+      <label>Preço</label>
+      <input type="number" step="0.01" name="preco" required />
+
+      <label>Estoque</label>
+      <input type="number" name="estoque" required />
+
+      <label>Categoria</label>
+      <select name="categoriaId" id="categoriaSelect" required>
+        <option value="">Selecione...</option>
+      </select>
+
+      <label>Fornecedor</label>
+      <select name="fornecedorId" id="fornecedorSelect" required>
+        <option value="">Selecione...</option>
+      </select>
+
+      <button type="submit">Criar Produto</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const apiBase = 'http://localhost:8080/plantex-0.0.1-SNAPSHOT'; // adjust if needed
+
+function fetchProdutos() {
+  fetch(`${apiBase}/produtos`)
+    .then(res => res.json())
+    .then(produtos => {
+      const tbody = document.getElementById('produtoTableBody');
+      tbody.innerHTML = '';
+      produtos.forEach(p => {
+      console.log(p)
+        const row = `
+          <tr>
+            <td>${p.nome}</td>
+            <td>R$ ${p.preco.toFixed(2)}</td>
+            <td>${p.estoque}</td>
+            <td>${p.categoria?.nome || '-'}</td>
+            <td>${p.fornecedor?.nome || '-'}</td>
+          </tr>`;
+        tbody.insertAdjacentHTML('beforeend', row);
+      });
+    })
+    .catch(err => console.error('Erro ao buscar produtos:', err));
+}
+
+function populateSelect(endpoint, selectId) {
+  fetch(`${apiBase}/${endpoint}`)
+    .then(res => res.json())
+    .then(items => {
+      const select = document.getElementById(selectId);
+      items.forEach(item => {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = item.nome;
+        select.appendChild(option);
+      });
+    })
+    .catch(err => console.error(`Erro ao buscar ${endpoint}:`, err));
+}
+
+document.getElementById('produtoForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const data = {
+    nome: form.nome.value,
+    descricao: form.descricao.value,
+    custo: parseFloat(form.custo.value),
+    preco: parseFloat(form.preco.value),
+    estoque: parseInt(form.estoque.value),
+    categoria: { id: parseInt(form.categoriaId.value) },
+    fornecedor: { id: parseInt(form.fornecedorId.value) }
+  };
+
+  fetch(`${apiBase}/produtos`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  .then(res => {
+    if (!res.ok) throw new Error('Erro ao criar produto');
+    return res.json();
+  })
+  .then(() => {
+    form.reset();
+    fetchProdutos();
+  })
+  .catch(err => alert(err.message));
+});
+
+fetchProdutos();
+populateSelect('categorias', 'categoriaSelect');
+populateSelect('fornecedores', 'fornecedorSelect');
+</script>
+
+</body>
+</html>

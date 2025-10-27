@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: ProdutoDaoTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.007 s <<< FAILURE! - in ProdutoDaoTest
+ProdutoDaoTest.testInserirListarAlterarExcluir()  Time elapsed: 0.002 s  <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "dao.ProdutoDao.inserir(model.Produto)" because "this.produtoDao" is null
+	at ProdutoDaoTest.testInserirListarAlterarExcluir(ProdutoDaoTest.java:43)
+

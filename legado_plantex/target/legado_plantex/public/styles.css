@@ -1,0 +1,313 @@
+/* === GLOBAL RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  background-color: #f1fdf2;
+  color: #2e4e2a;
+  min-height: 100vh;
+  line-height: 1.6;
+  padding-bottom: 2rem;
+}
+
+/* === COLOR PALETTE (SOLARPUNK) === */
+:root {
+  --green-light: #d2f4d3;
+  --green-medium: #a3d9a5;
+  --green-dark: #4caf50;
+  --green-deep: #2e4e2a;
+  --sun-yellow: #fff9c4;
+  --clay: #e0c3a3;
+  --flower-pink: #ffcdd2;
+  --error-red: #ff6b6b;
+  --white: #ffffff;
+}
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4 {
+  color: var(--green-deep);
+  font-weight: 600;
+}
+
+a {
+  color: var(--green-dark);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--green-deep);
+}
+
+/* === NAVIGATION BAR === */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--green-medium);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--green-deep);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links li a {
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+}
+
+.nav-links li a:hover {
+  background-color: var(--green-light);
+}
+
+/* === CONTAINER === */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* === FORM === */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  flex: 1;
+  min-width: 200px;
+}
+
+button,
+.btn {
+  background-color: var(--green-dark);
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+button:hover,
+.btn:hover {
+  background-color: #388e3c;
+}
+
+/* === TABLES === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(100, 150, 100, 0.1);
+  margin-bottom: 2rem;
+}
+
+thead {
+  background-color: var(--green-light);
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eaeaea;
+}
+
+tr:hover {
+  background-color: #f0fff2;
+}
+
+/* === ACTION BUTTONS === */
+.deletar-btn {
+  background-color: var(--error-red);
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.deletar-btn:hover {
+  background-color: #d43f3f;
+}
+
+.create-btn {
+  background-color: var(--green-dark);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  display: inline-block;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.create-btn:hover {
+  background-color: #3a913c;
+}
+
+/* === FOOTER (Optional Global Element) === */
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background-color: var(--green-medium);
+  color: var(--green-deep);
+  font-size: 0.9rem;
+  margin-top: 4rem;
+  border-top: 1px solid #c4ebc5;
+}
+
+
+/* === Link Groups (Menu Pages) === */
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.link-list a.btn {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.6rem 1rem;
+  background-color: var(--green-dark);
+  color: white;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.link-list a.btn:hover {
+  background-color: #3a913c;
+}
+
+
+/* === Form Box === */
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(150, 200, 150, 0.2);
+  max-width: 500px;
+  margin-top: 2rem;
+}
+
+/* Input fields inside form */
+.form-box input[type="text"],
+.form-box input[type="password"],
+.form-box input[type="color"] {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Feedback message */
+.msg {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background-color: var(--green-medium);
+  color: white;
+  border-left: 4px solid #388e3c;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+
+/* Textarea and select styling */
+textarea, select {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+select:invalid {
+  color: #888;
+}
+
+
+/* Input + Label spacing */
+.form-box label {
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.form-box input[type="text"],
+.form-box input[type="password"] {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* Responsive form */
+@media (max-width: 600px) {
+  .form-box {
+    padding: 1rem;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* Optional improvement for narrow tables */
+@media (max-width: 600px) {
+  #tabela th, #tabela td {
+    font-size: 0.9rem;
+    padding: 0.5rem;
+  }
+}
+
+
+textarea {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}

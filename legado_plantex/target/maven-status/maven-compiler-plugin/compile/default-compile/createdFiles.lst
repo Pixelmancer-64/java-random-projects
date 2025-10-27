@@ -1,0 +1,17 @@
+br/cefet/legado/plantex/model/Produto.class
+br/cefet/legado/plantex/dao/ProdutoDao.class
+br/cefet/legado/plantex/ProdutoJsonCreateServlet.class
+br/cefet/legado/plantex/dao/CategoriaDao.class
+dao/PedidoVenda.class
+br/cefet/legado/plantex/dao/UsuarioDao.class
+br/cefet/legado/plantex/dao/ConnectionFactory.class
+br/cefet/legado/plantex/model/Usuario.class
+br/cefet/legado/plantex/ProdutoServlet.class
+br/cefet/legado/plantex/CategoriaServlet.class
+br/cefet/legado/plantex/model/Categoria.class
+dao/FornecedorDao.class
+controller/LoginServlet.class
+controller/UsuarioServlet.class
+br/cefet/legado/plantex/ProdutoJson.class
+controller/FiltroAutenticacao.class
+br/cefet/legado/plantex/ProdutoCreateServlet.class
